@@ -429,9 +429,9 @@
   <header class="masthead">
     <span class="wordmark"><span class="dot"></span>CutPace</span>
     <h1>Privacy Policy</h1>
-    <p class="subhead">CutPace is a calorie and nutrition tracker built to keep your data on your own phone by default. This page explains, in full, what the app collects, where it lives, and what happens if you turn on optional features like Google Drive sync or cloud-based food scanning.</p>
+    <p class="subhead">CutPace is a calorie and nutrition tracker built to keep your data on your own phone by default. This page explains, in full, what the app collects, where it lives, and what happens if you turn on optional features like Google Drive sync and backup or cloud-based food scanning.</p>
     <div class="meta-row">
-      <span>Last updated 15 August 2026</span>
+      <span>Last updated 1 January 2027</span>
       <span>Applies to CutPace for Android (<code>com.automated.ventures.cutpace</code>)</span>
     </div>
   </header>
@@ -457,7 +457,7 @@
       <li><a href="#camera">Camera &amp; food scanning</a></li>
       <li><a href="#health">Health Connect</a></li>
       <li><a href="#storage">Where your data lives</a></li>
-      <li><a href="#drive">Optional: Google Drive sync</a></li>
+      <li><a href="#drive">Optional: Google Drive sync and backup</a></li>
       <li><a href="#third-parties">Third-party services</a></li>
       <li><a href="#not-do">What CutPace doesn't do</a></li>
       <li><a href="#security">Security</a></li>
@@ -470,18 +470,18 @@
 
   <section id="who">
     <h2><span class="num">§1</span> Who runs CutPace</h2>
-    <p>CutPace is made by an independent individual developer, not a company. There is no backend service operated on your behalf — the app talks directly, from your device, to the third-party services described in §6, and only when a feature that needs them is switched on.</p>
+    <p>CutPace is made by an independent individual developer, not a company. There is no backend service operated on your behalf — the app talks directly, from your device, to the third-party services described in §7, and only when a feature that needs them is switched on.</p>
   </section>
 
   <section id="collect">
     <h2><span class="num">§2</span> Information you provide</h2>
     <p>Everything below is entered by you inside the app and saved to a local database on your device:</p>
     <ul>
-      <li><strong>Profile:</strong> name, age, sex, height, weight, goal, and activity level, used to calculate your calorie and macro targets.</li>
+      <li><strong>Profile:</strong> name, age, sex, height, weight, goal, activity level, and any weight or waist measurements you log, used to calculate your calorie and macro targets.</li>
       <li><strong>Food logs:</strong> what you log, when, and in which meal.</li>
       <li><strong>Foods, recipes, and set meals</strong> you create or save.</li>
       <li><strong>Nutrition goals</strong> and cut/maintain program dates.</li>
-      <li><strong>An optional USDA FoodData Central API key,</strong> if you choose to add your own for expanded food search. It is stored only on your device and is never synced (§6).</li>
+      <li><strong>An optional USDA FoodData Central API key,</strong> if you choose to add your own for expanded food search. It stays on your device unless you turn on Google Drive sync or backup, which include it (§6).</li>
     </ul>
     <p>CutPace does not require an account, a name tied to identity verification, an email address, or a phone number to be used.</p>
   </section>
@@ -491,28 +491,37 @@
     <p>CutPace asks for camera access to scan barcodes, nutrition labels, and meals. What happens to a photo depends on the scan mode you choose in Settings:</p>
     <ul>
       <li><strong>On-device scanning</strong> (the default fallback and one of two selectable modes): barcode and text recognition run entirely on your phone using Android's ML Kit and, where supported, a local Gemini Nano or Gemma model. The image never leaves your device.</li>
-      <li><strong>Cloud scanning</strong> (opt-in, requires you to configure your own account): a downscaled copy of the photo (max 1024px) is sent to the AI model of your choice on Microsoft Azure AI Foundry, using an endpoint, model, and key you supply — see §6. CutPace doesn't pick or require a specific model; you do. We never see this image or hold a copy of it ourselves.</li>
+      <li><strong>Cloud scanning</strong> (opt-in, requires you to configure your own account): a downscaled copy of the photo (max 1024px) is sent to the AI model of your choice on Microsoft Azure AI Foundry, using an endpoint, model, and key you supply — see §7. CutPace doesn't pick or require a specific model; you do. We never see this image or hold a copy of it ourselves.</li>
     </ul>
     <p>Captured scan photos are also saved to your device's own photo gallery (<code>DCIM/Camera</code>), the same as any other photo you take — they are not otherwise transmitted anywhere by CutPace.</p>
   </section>
 
   <section id="health">
     <h2><span class="num">§4</span> Health Connect</h2>
-    <p>If you connect Health Connect, CutPace reads (never writes) your steps, exercise sessions, and active/total calories burned, so it can factor real activity into your daily calorie target. This data is read on-device and stored in your local database alongside your other logs; it is not shared with anyone unless you separately enable Drive sync.</p>
+    <p>If you connect Health Connect, CutPace reads, and never writes, the following data, depending on the permissions you grant:</p>
+    <ul>
+      <li><strong>Steps, exercise sessions, and active and total calories burned,</strong> to factor your real activity into your daily calorie target.</li>
+      <li><strong>Power</strong> recorded during a workout, such as cycling or rowing, only to work out how long you were active. CutPace does not save the power readings themselves.</li>
+      <li><strong>Weight,</strong> if you turn on weight sync, to fill in your weight log and estimate your energy expenditure.</li>
+      <li><strong>Older data,</strong> if you allow access to your health history, so these features can also use readings from before you connected. For example, weight sync looks back up to 90 days.</li>
+    </ul>
+    <p>This data is read on your device and stored in your local database alongside your other logs. It leaves your device only if you turn on Google Drive sync or backup (§6), share a backup file yourself, or use Android's built-in backup (§5). CutPace does not use it for advertising or sell it. You can withdraw access at any time in Health Connect.</p>
   </section>
 
   <section id="storage">
     <h2><span class="num">§5</span> Where your data lives</h2>
     <p>All of the above is stored in a local, on-device database, in the same private, sandboxed storage every Android app uses. If your phone has Android's built-in backup enabled (tied to your Google account, encrypted by Google), this local database may be included in that system backup, the same as your other apps' data — CutPace does not add or control this behaviour beyond explicitly excluding the items described below from it.</p>
     <h3>Excluded from device backup and transfer</h3>
-    <p>By explicit configuration, your signed-in Drive account reference and any Azure AI credentials you enter are excluded from Android's backup and device-to-device transfer systems, and your USDA and Azure API keys are additionally encrypted at rest on-device using the Android Keystore (AES-256-GCM, non-exportable). These credentials remain device-local and are never written to Drive sync files.</p>
+    <p>By explicit configuration, your signed-in Drive account reference and your Azure AI settings file are excluded from Android's backup and device-to-device transfer systems. Your USDA and Azure API keys are encrypted at rest on-device using the Android Keystore (AES-256-GCM, non-exportable), so a copy of the database restored from an Android backup cannot reveal them. Google Drive sync and backup work differently and do include your keys; see §6.</p>
   </section>
 
   <section id="drive">
-    <h2><span class="num">§6</span> Optional: Google Drive sync</h2>
-    <p>If you turn on sync, CutPace asks for a narrow Google Drive permission called <code>drive.appdata</code> — an app-private storage folder that only CutPace can see. It cannot read, list, or touch any other file in your Drive.</p>
-    <p>What gets uploaded there is a set of plain data files mirroring your local tables (profile metadata, food logs, foods, recipes, set meals, nutrition goals, activity and weight logs, AI usage totals, and sync bookkeeping) so you can pick up your data on a second device. USDA and Azure API keys are never uploaded, and scan photos are never uploaded.</p>
-    <p>Turning sync off signs the account out locally but does not delete what's already in your Drive folder — for that, use <strong>Settings → Your Data → Delete synced Drive data</strong> (§9).</p>
+    <h2><span class="num">§6</span> Optional: Google Drive sync and backup</h2>
+    <p>If you turn on sync or automatic backup, CutPace asks for a narrow Google Drive permission called <code>drive.appdata</code> — an app-private storage folder that only CutPace can see. It cannot read, list, or touch any other file in your Drive.</p>
+    <p><strong>Sync</strong> uploads a set of data files mirroring your local tables (profile, food logs, foods, recipes, set meals, nutrition goals and program results, activity, weight and waist logs, AI usage totals, and sync bookkeeping) so you can pick up your data on a second device.</p>
+    <p><strong>Automatic backup</strong> is a separate option. Daily or weekly, it saves a full copy of the same kinds of data to the same folder, so you can restore it later. CutPace keeps the 14 most recent backups and deletes older ones.</p>
+    <p>Both include data read from Health Connect, such as activity and weight. Both also include your USDA and Azure API keys and Azure settings, if you have added them, so they work on your other devices. Inside these files the keys are not encrypted by CutPace; they are protected by your Google account. Scan photos are never uploaded to Drive.</p>
+    <p>Signing out of Drive stops sync and automatic backup on that device but does not delete what's already in your Drive folder — for that, use <strong>Settings → Your Data → Delete synced Drive data</strong> (§10).</p>
   </section>
 
   <section id="third-parties">
@@ -537,12 +546,17 @@
           <tr>
             <td class="service">Google Drive</td>
             <td>The data files listed in §6, to your own app-private folder.</td>
-            <td>Only while sync is on.</td>
+            <td>Only while sync or automatic backup is on, or when you choose to back up now.</td>
           </tr>
           <tr>
             <td class="service">Your chosen model on Microsoft Azure AI Foundry</td>
             <td>A downscaled scan photo, using an Azure endpoint, model, and key you configure — CutPace doesn't require any particular model.<span class="tag">bring your own account</span></td>
             <td>Only if Cloud scan mode is enabled and configured.</td>
+          </tr>
+          <tr>
+            <td class="service">Google Play</td>
+            <td>The purchase, if you leave an optional tip. Google handles the payment; CutPace never sees your payment details.</td>
+            <td>Only if you choose to leave a tip.</td>
           </tr>
         </tbody>
       </table>
@@ -572,12 +586,12 @@
       </div>
       <div class="choice-card">
         <h4>Delete your synced Drive data</h4>
-        <p>Erases everything CutPace has written to your Drive app folder. This device is unaffected.</p>
+        <p>Erases everything CutPace has written to your Drive app folder, including automatic backups. This device is unaffected.</p>
         <p class="choice-path">Settings → Your Data → Delete synced Drive data</p>
       </div>
       <div class="choice-card">
         <h4>Sign out of Drive</h4>
-        <p>Stops future sync immediately. Doesn't delete what's already stored remotely — pair with the option above.</p>
+        <p>Stops future sync and automatic backups immediately. Doesn't delete what's already stored remotely — pair with the option above.</p>
         <p class="choice-path">Settings → Sign out</p>
       </div>
       <div class="choice-card">
@@ -601,12 +615,12 @@
 
   <section id="contact">
     <h2><span class="num">§13</span> Contact</h2>
-    <p>Questions, requests, or concerns about this policy or your data: <a class="inline-link" href="mailto:cutpace.app@gmail.com">cutpace.app@gmail.com</a>.</p>
+    <p>Questions, requests, or concerns about this policy or your data: <a class="inline-link" href="mailto:automated.ventures.apps@gmail.com">automated.ventures.apps@gmail.com</a>.</p>
   </section>
 
   <footer>
     <span>CutPace — an independent app.</span>
-    <a href="mailto:cutpace.app@gmail.com">cutpace.app@gmail.com</a>
+    <a href="mailto:automated.ventures.apps@gmail.com">automated.ventures.apps@gmail.com</a>
   </footer>
 
 </div>
